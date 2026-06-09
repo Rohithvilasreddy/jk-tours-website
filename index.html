@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>JK Tours And Travels | Premium Cab Services & Outstation Tours in Whitefield, Bengaluru</title>
+  <meta name="description" content="Book reliable cabs, outstation trips, airport transfers, family tours, and corporate travels with JK Tours And Travels in Whitefield, Bengaluru. Rated 4.9/5 based on 249+ reviews. Safe vehicles, professional drivers.">
+  <meta name="keywords" content="JK Tours and Travels, cab service Whitefield, taxi service Bengaluru, outstation tours Bangalore, airport taxi Bangalore, Innova car rental Bengaluru, Whitefield travel agency, South India tour packages">
+  <meta name="author" content="JK Tours And Travels">
+  
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="JK Tours And Travels | Safe & Comfortable Journeys">
+  <meta property="og:description" content="Trusted travel agency based in Whitefield, Bengaluru. Offering local cab services, airport transfers, outstation trips, family tours, and luxury fleet rentals.">
+  <meta property="og:image" content="images/hero-bg.png">
+  <meta property="og:url" content="https://www.jktoursandtravels.in">
+  <meta property="og:type" content="website">
+
+  <!-- Preconnect & Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <div class="container">
+      <a href="#home" class="logo-container">
+        <img src="images/logo.png" alt="JK Tours And Travels Logo" class="logo">
+      </a>
+      
+      <nav class="nav-menu" id="navMenu">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About Us</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#fleet" class="nav-link">Our Fleet</a>
+        <a href="#why-choose" class="nav-link">Why Choose Us</a>
+        <a href="#testimonials" class="nav-link">Reviews</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+      
+      <div class="header-cta">
+        <a href="tel:+919964055064" class="btn btn-secondary btn-call">
+          <i data-lucide="phone-call"></i> Call +91 99640 55064
+        </a>
+        <div class="nav-toggle" id="navToggle">
+          <i data-lucide="menu"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-bg-zoom"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i data-lucide="star"></i> Rated 4.9/5 (249+ Google Reviews)
+        </div>
+        <h1 class="hero-title">Explore Your Journey with <span>JK Tours And Travels</span></h1>
+        <p class="hero-subtitle">Reliable Cab Services, Family Trips, Corporate Travel & Outstation Tours. Your Trusted Travel Partner for Safe & Comfortable Journeys based in Whitefield, Bengaluru.</p>
+        
+        <div class="hero-btns">
+          <a href="#contact" class="btn btn-primary"><i data-lucide="calendar-check"></i> Book Now</a>
+          <a href="tel:+919964055064" class="btn btn-outline" style="color: var(--white); border-color: var(--white);"><i data-lucide="phone"></i> Call Us</a>
+        </div>
+        
+        <div class="hero-trust-badges">
+          <div class="trust-badge-item">
+            <div class="trust-badge-icon"><i data-lucide="shield-check"></i></div>
+            <div class="trust-badge-text">
+              <h4>100% Safe Travel</h4>
+              <p>GPS tracked & verified drivers</p>
+            </div>
+          </div>
+          <div class="trust-badge-item">
+            <div class="trust-badge-icon"><i data-lucide="sparkles"></i></div>
+            <div class="trust-badge-text">
+              <h4>Sanitized Fleet</h4>
+              <p>Clean vehicles, supreme comfort</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Quick Booking Widget -->
+      <div class="quick-book-widget">
+        <h3 class="quick-book-title">Plan Your Journey</h3>
+        <p class="quick-book-subtitle">Quick details for instant call back & planning</p>
+        <form id="quickBookForm">
+          <div class="widget-form-group">
+            <label for="quickPickup">Pickup Location</label>
+            <div class="widget-input-wrapper">
+              <i data-lucide="map-pin"></i>
+              <input type="text" id="quickPickup" placeholder="e.g., Whitefield, Bengaluru" required>
+            </div>
+          </div>
+          <div class="widget-form-group">
+            <label for="quickDestination">Destination</label>
+            <div class="widget-input-wrapper">
+              <i data-lucide="navigation"></i>
+              <input type="text" id="quickDestination" placeholder="e.g., Mysore, Coorg, Airport" required>
+            </div>
+          </div>
+          <div class="widget-form-group">
+            <label for="quickDate">Travel Date</label>
+            <div class="widget-input-wrapper">
+              <i data-lucide="calendar"></i>
+              <input type="date" id="quickDate" required>
+            </div>
+          </div>
+          <div class="widget-form-group">
+            <label for="quickVehicle">Preferred Vehicle</label>
+            <div class="widget-input-wrapper">
+              <i data-lucide="car"></i>
+              <select id="quickVehicle" required>
+                <option value="Sedan">Sedan (Maruti Dzire/Etios)</option>
+                <option value="SUV">SUV (Maruti Ertiga/Marazzo)</option>
+                <option value="Innova">Premium Innova Crysta</option>
+                <option value="Tempo Traveller">Luxury Tempo Traveller (12-16 Seater)</option>
+                <option value="Mini Bus">Deluxe Mini Bus (21-25 Seater)</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-widget">
+            <i data-lucide="arrow-right"></i> Book & Estimate
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section id="about" class="about section-padding">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-wrapper reveal fade-right">
+          <img src="images/hero-bg.png" alt="JK Tours Travel Vehicle on road" class="about-img">
+          <div class="about-badge">
+            <span class="badge-num">10+</span>
+            <span class="badge-text">Years of<br>Experience</span>
+          </div>
+        </div>
+        <div class="about-info reveal fade-left">
+          <span class="section-tag">About Our Company</span>
+          <h2 class="section-title">Your Travel Partner for <span>Safe & Comfortable</span> Journeys</h2>
+          <p class="about-subtitle">Based in Whitefield, Bengaluru, servicing South India with distinction.</p>
+          <p class="about-p">JK Tours And Travels has been a cornerstone of quality transportation and travel planning in Bengaluru. We specialize in providing highly reliable taxi and tour solutions for individuals, families, corporate clients, and large touring groups.</p>
+          <p class="about-p">Our commitment is simple: complete customer satisfaction. We achieve this by offering clean, well-maintained vehicles, hiring experienced local drivers, and keeping our booking process transparent and affordable.</p>
+          
+          <div class="about-highlights">
+            <div class="highlight-item">
+              <i data-lucide="check-circle2"></i>
+              <span>Professional Local Drivers</span>
+            </div>
+            <div class="highlight-item">
+              <i data-lucide="check-circle2"></i>
+              <span>Sanitized & Clean Vehicles</span>
+            </div>
+            <div class="highlight-item">
+              <i data-lucide="check-circle2"></i>
+              <span>24/7 Support & Care</span>
+            </div>
+            <div class="highlight-item">
+              <i data-lucide="check-circle2"></i>
+              <span>Transparent, Best Rates</span>
+            </div>
+          </div>
+          
+          <div style="margin-top: 40px;">
+            <a href="#contact" class="btn btn-secondary"><i data-lucide="mail"></i> Get In Touch</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Counter Section -->
+  <section class="stats-banner section-padding">
+    <div class="stats-bg-gradient"></div>
+    <div class="container">
+      <div class="stats-banner-grid">
+        <div class="stat-banner-item reveal scale-up">
+          <div class="stat-banner-icon"><i data-lucide="award" class="pulse-icon"></i></div>
+          <div class="stat-banner-num" data-val="10">0</div>
+          <p class="stat-banner-label">Years of Excellence</p>
+        </div>
+        <div class="stat-banner-item reveal scale-up delay-100">
+          <div class="stat-banner-icon"><i data-lucide="car" class="pulse-icon"></i></div>
+          <div class="stat-banner-num" data-val="50">0</div>
+          <p class="stat-banner-label">Modern Cabs & Coaches</p>
+        </div>
+        <div class="stat-banner-item reveal scale-up delay-200">
+          <div class="stat-banner-icon"><i data-lucide="users-2" class="pulse-icon"></i></div>
+          <div class="stat-banner-num" data-val="15000">0</div>
+          <p class="stat-banner-label">Happy Journeys Completed</p>
+        </div>
+        <div class="stat-banner-item reveal scale-up delay-300">
+          <div class="stat-banner-icon"><i data-lucide="star" class="pulse-icon"></i></div>
+          <div class="stat-banner-num" data-val="249">0</div>
+          <p class="stat-banner-label">5-Star Customer Reviews</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services section-padding">
+    <div class="container">
+      <div class="section-title-wrapper text-center reveal fade-up">
+        <span class="section-tag">What We Offer</span>
+        <h2 class="section-title">Our Premium <span>Travel Services</span></h2>
+        <p class="section-desc">We cater to a wide variety of travel requirements. Whether it's a short city trip or a long vacation across South India, we have you covered.</p>
+      </div>
+      
+      <div class="services-grid">
+        <!-- Service 1 -->
+        <div class="service-card reveal fade-up">
+          <div class="service-icon"><i data-lucide="map-pin"></i></div>
+          <h3 class="service-title">Local Cab Services</h3>
+          <p class="service-desc">Safe and prompt point-to-point local commutes and hourly rentals inside Bengaluru. Perfect for errands and shopping trips.</p>
+          <a href="#contact" class="service-link" onclick="selectServiceForBooking('Local Cab Services')">Inquire Now <i data-lucide="chevron-right"></i></a>
+        </div>
+        <!-- Service 2 -->
+        <div class="service-card reveal fade-up delay-100">
+          <div class="service-icon"><i data-lucide="plane"></i></div>
+          <h3 class="service-title">Airport Transfers</h3>
+          <p class="service-desc">Timely pickups and drops between Whitefield/Bengaluru locations and Kempegowda International Airport. Zero waiting time.</p>
+          <a href="#contact" class="service-link" onclick="selectServiceForBooking('Airport Transfers')">Inquire Now <i data-lucide="chevron-right"></i></a>
+        </div>
+        <!-- Service 3 -->
+        <div class="service-card reveal fade-up delay-200">
+          <div class="service-icon"><i data-lucide="compass"></i></div>
+          <h3 class="service-title">Outstation Trips</h3>
+          <p class="service-desc">Explore beautiful locations in South India. Comfortable, hassle-free outstation round-trips and one-way drops.</p>
+          <a href="#contact" class="service-link" onclick="selectServiceForBooking('Outstation Trips')">Inquire Now <i data-lucide="chevron-right"></i></a>
+        </div>
+        <!-- Service 4 -->
+        <div class="service-card reveal fade-up delay-300">
+          <div class="service-icon"><i data-lucide="users"></i></div>
+          <h3 class="service-title">Family Tours</h3>
+          <p class="service-desc">Customizable vacation itineraries designed to keep your family comfortable and excited throughout the trip.</p>
+          <a href="#contact" class="service-link" onclick="selectServiceForBooking('Family Tours')">Inquire Now <i data-lucide="chevron-right"></i></a>
+        </div>
+        <!-- Service 5 -->
+        <div class="service-card reveal fade-up">
+          <div class="service-icon"><i data-lucide="briefcase"></i></div>
+          <h3 class="service-title">Corporate Travel</h3>
+          <p class="service-desc">Professional travel solutions for employee transport, corporate events, business client pickups, and long-term contracts.</p>
+          <a href="#contact" class="service-link" onclick="selectServiceForBooking('Corporate Travel')">Inquire Now <i data-lucide="chevron-right"></i></a>
+        </div>
+        <!-- Service 6 -->
+        <div class="service-card reveal fade-up delay-100">
+          <div class="service-icon"><i data-lucide="milestone"></i></div>
+          <h3 class="service-title">Group Tours</h3>
+          <p class="service-desc">Spacious vans and coaches for large family get-togethers, weddings, pilgrimages, and tourist expeditions.</p>
+          <a href="#contact" class="service-link" onclick="selectServiceForBooking('Group Tours')">Inquire Now <i data-lucide="chevron-right"></i></a>
+        </div>
+        <!-- Service 7 -->
+        <div class="service-card reveal fade-up delay-200">
+          <div class="service-icon"><i data-lucide="calendar"></i></div>
+          <h3 class="service-title">Weekend Getaways</h3>
+          <p class="service-desc">Quick, refreshing weekend trips from Bengaluru to Nandi Hills, Mysore, Coorg, Wayanad, Chikmagalur, and Ooty.</p>
+          <a href="#contact" class="service-link" onclick="selectServiceForBooking('Weekend Getaways')">Inquire Now <i data-lucide="chevron-right"></i></a>
+        </div>
+        <!-- Service 8 -->
+        <div class="service-card reveal fade-up delay-300">
+          <div class="service-icon"><i data-lucide="sliders"></i></div>
+          <h3 class="service-title">Customized Packages</h3>
+          <p class="service-desc">Build your own dream vacation. You define the stops, pace, and vehicle; we take care of the safe travel and driving.</p>
+          <a href="#contact" class="service-link" onclick="selectServiceForBooking('Customized Travel Packages')">Inquire Now <i data-lucide="chevron-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Fleet Section -->
+  <section id="fleet" class="fleet section-padding">
+    <div class="container">
+      <div class="section-title-wrapper text-center reveal fade-up">
+        <span class="section-tag">Our Vehicles</span>
+        <h2 class="section-title">Choose from <span>Our Premium Fleet</span></h2>
+        <p class="section-desc">We own and operate a clean, modern range of vehicles suitable for solo travellers, families, and massive corporate teams.</p>
+      </div>
+      
+      <!-- Tab Controls -->
+      <div class="fleet-tabs reveal fade-up">
+        <button class="tab-btn active" data-fleet="sedan">Sedan</button>
+        <button class="tab-btn" data-fleet="suv">SUV</button>
+        <button class="tab-btn" data-fleet="innova">Innova</button>
+        <button class="tab-btn" data-fleet="tempo">Tempo Traveller</button>
+        <button class="tab-btn" data-fleet="minibus">Mini Bus</button>
+      </div>
+      
+      <!-- Fleet Cards Container -->
+      <div class="fleet-content-wrapper reveal scale-up">
+        <!-- Sedan Card -->
+        <div class="fleet-card active" id="fleet-sedan">
+          <div class="fleet-image-container">
+            <img src="images/fleet-sedan.png" alt="Premium White Sedan Car">
+          </div>
+          <div class="fleet-info">
+            <span class="fleet-type">Comfort Sedan</span>
+            <h3>Maruti Suzuki Dzire / Toyota Etios</h3>
+            <p class="fleet-desc">Perfect for city transfers, corporate commutes, and small families. Highly economical and comfortable for solo and couple passengers.</p>
+            <div class="fleet-specs">
+              <div class="spec-item">
+                <div class="spec-icon"><i data-lucide="users"></i></div>
+                <div class="spec-details">
+                  <p>Capacity</p>
+                  <h4>4 Passengers</h4>
+                </div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-icon"><i data-lucide="briefcase"></i></div>
+                <div class="spec-details">
+                  <p>Luggage</p>
+                  <h4>2 Medium Bags</h4>
+                </div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-icon"><i data-lucide="snowflake"></i></div>
+                <div class="spec-details">
+                  <p>Climate Control</p>
+                  <h4>Full A/C</h4>
+                </div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-icon"><i data-lucide="shield"></i></div>
+                <div class="spec-details">
+                  <p>Safety</p>
+                  <h4>Airbags & GPS</h4>
+                </div>
+              </div>
+            </div>
+            <div class="fleet-booking">
+              <div class="fleet-price-tag">
+                <p>Best Rates Guaranteed</p>
+                <h4>₹12 / km onwards</h4>
+              </div>
+              <button class="btn btn-primary" onclick="selectVehicleForBooking('Sedan (Maruti Dzire/Etios)')">
+                <i data-lucide="check"></i> Book Sedan
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- SUV Card -->
+        <div class="fleet-card" id="fleet-suv">
+          <div class="fleet-image-container">
+            <img src="images/fleet-suv.png" alt="Comfortable White SUV Car">
+          </div>
+          <div class="fleet-info">
+            <span class="fleet-type">Executive SUV</span>
+            <h3>Maruti Suzuki Ertiga / Mahindra Marazzo</h3>
+            <p class="fleet-desc">Spacious and comfortable SUV with flexible seating configs. Ideal for family weekend getaways, hill drives, and medium baggage travel.</p>
+            <div class="fleet-specs">
+              <div class="spec-item">
+                <div class="spec-icon"><i data-lucide="users"></i></div>
+                <div class="spec-details">
+                  <p>Capacity</p>
+                  <h4>6 Passengers</h4>
+                </div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-icon"><i data-lucide="briefcase"></i></div>
+                <div class="spec-details">
+                  <p>Luggage</p>
+                  <h4>4 Medium Bags</h4>
+                </div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-icon"><i data-lucide="snowflake"></i></div>
+                <div class="spec-details">
+                  <p>Climate Control</p>
+                  <h4>Dual Zone A/C</h4>
+                </div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-icon"><i data-lucide="shield"></i></div>
+                <div class="spec-details">
+                  <p>Safety</p>
+                  <h4>ABS & GPS Tracked</h4>
+                </div>
+              </div>
+            </div>
+            <div class="fleet-booking">
+              <div class="fleet-price-tag">
+                <p>Best Rates Guaranteed</p>
+                <h4>₹15 / km onwards</h4>
+              </div>
+              <button class="btn btn-primary" onclick="selectVehicleForBooking('SUV (Maruti Ertiga/Marazzo)')">
+                <i data-lucide="check"></i> Book SUV
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Innova Card -->
+        <div class="fleet-card" id="fleet-innova">
+          <div class="fleet-image-container">
+            <img src="images/fleet-innova.png" alt="Toyota Innova Crysta Luxury Travel Cab">
+          </div>
+          <div class="fleet-info">
+            <span class="fleet-type">Premium Luxury MPV</span>
+            <h3>Toyota Innova Crysta</h3>
+            <p class="fleet-desc">The ultimate vehicle for long outstation travel, business executive transport, and luxurious family road trips. Exceptional suspension, legroom, and premium cabin feel.</p>
+            <div class="fleet-specs">
+              <div class="spec-item">
+                <div class="spec-icon"><i data-lucide="users"></i></div>
+                <div class="spec-details">
+                  <p>Capacity</p>
+                  <h4>6-7 Passengers</h4>
+                </div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-icon"><i data-lucide="briefcase"></i></div>
+                <div class="spec-details">
+                  <p>Luggage</p>
+                  <h4>5 Large Bags</h4>
+                </div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-icon"><i data-lucide="snowflake"></i></div>
+                <div class="spec-details">
+                  <p>Climate Control</p>
+                  <h4>Roof-Mounted A/C</h4>
+                </div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-icon"><i data-lucide="gem"></i></div>
+                <div class="spec-details">
+                  <p>Comfort Class</p>
+                  <h4>Premium Captain Seats</h4>
+                </div>
+              </div>
+            </div>
+            <div class="fleet-booking">
+              <div class="fleet-price-tag">
+                <p>Best Rates Guaranteed</p>
+                <h4>₹18 / km onwards</h4>
+              </div>
+              <button class="btn btn-primary" onclick="selectVehicleForBooking('Toyota Innova Crysta')">
+                <i data-lucide="check"></i> Book Innova
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Tempo Traveller Card -->
+        <div class="fleet-card" id="fleet-tempo">
+          <div class="fleet-image-container">
+            <img src="images/fleet-tempo.png" alt="Luxury Tempo Traveller Passenger Van">
+          </div>
+          <div class="fleet-info">
+            <span class="fleet-type">Luxury Group Van</span>
+            <h3>Force Tempo Traveller (12 - 16 Seater)</h3>
+            <p class="fleet-desc">Best choice for pilgrimage tours, large family functions, tourist groups, and corporate outings. Features high headroom, pushback seats, and audio/video entertainment systems.</p>
+            <div class="fleet-specs">
+              <div class="spec-item">
+                <div class="spec-icon"><i data-lucide="users"></i></div>
+                <div class="spec-details">
+                  <p>Capacity</p>
+                  <h4>12-16 Passengers</h4>
+                </div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-icon"><i data-lucide="briefcase"></i></div>
+                <div class="spec-details">
+                  <p>Luggage</p>
+                  <h4>10+ Heavy Bags</h4>
+                </div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-icon"><i data-lucide="snowflake"></i></div>
+                <div class="spec-details">
+                  <p>Climate Control</p>
+                  <h4>Premium Blowers</h4>
+                </div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-icon"><i data-lucide="tv"></i></div>
+                <div class="spec-details">
+                  <p>Entertainment</p>
+                  <h4>LED Screen & Audio</h4>
+                </div>
+              </div>
+            </div>
+            <div class="fleet-booking">
+              <div class="fleet-price-tag">
+                <p>Best Rates Guaranteed</p>
+                <h4>₹24 / km onwards</h4>
+              </div>
+              <button class="btn btn-primary" onclick="selectVehicleForBooking('Tempo Traveller (12-16 Seater)')">
+                <i data-lucide="check"></i> Book Tempo Traveller
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Mini Bus Card -->
+        <div class="fleet-card" id="fleet-minibus">
+          <div class="fleet-image-container">
+            <img src="images/fleet-minibus.png" alt="Premium Mini Bus Tour Coach">
+          </div>
+          <div class="fleet-info">
+            <span class="fleet-type">Touring Coach</span>
+            <h3>Deluxe Mini Bus (21 - 25 Seater)</h3>
+            <p class="fleet-desc">Perfect for massive corporate events, wedding guest transfers, and school/college tours. Equipped with comfortable seating, huge windows for scenic sights, and large storage spaces.</p>
+            <div class="fleet-specs">
+              <div class="spec-item">
+                <div class="spec-icon"><i data-lucide="users"></i></div>
+                <div class="spec-details">
+                  <p>Capacity</p>
+                  <h4>21-25 Passengers</h4>
+                </div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-icon"><i data-lucide="briefcase"></i></div>
+                <div class="spec-details">
+                  <p>Luggage</p>
+                  <h4>Separate Boot Space</h4>
+                </div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-icon"><i data-lucide="snowflake"></i></div>
+                <div class="spec-details">
+                  <p>Climate Control</p>
+                  <h4>Full Central A/C</h4>
+                </div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-icon"><i data-lucide="volume-2"></i></div>
+                <div class="spec-details">
+                  <p>Multimedia</p>
+                  <h4>Surround Sound mic</h4>
+                </div>
+              </div>
+            </div>
+            <div class="fleet-booking">
+              <div class="fleet-price-tag">
+                <p>Best Rates Guaranteed</p>
+                <h4>₹30 / km onwards</h4>
+              </div>
+              <button class="btn btn-primary" onclick="selectVehicleForBooking('Deluxe Mini Bus (21-25 Seater)')">
+                <i data-lucide="check"></i> Book Mini Bus
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us Section -->
+  <section id="why-choose" class="why-us section-padding">
+    <div class="container">
+      <div class="section-title-wrapper text-center reveal fade-up">
+        <span class="section-tag">Our Strengths</span>
+        <h2 class="section-title">Why Travelers Choose <span>JK Tours & Travels</span></h2>
+        <p class="section-desc">Over the years, we have built a reputation for excellence. We strive to maintain absolute comfort, punctuality, and safety for every trip.</p>
+      </div>
+      
+      <div class="why-us-grid">
+        <!-- Card 1 -->
+        <div class="why-card reveal fade-up">
+          <div class="why-icon"><i data-lucide="star"></i></div>
+          <h3 class="why-title">4.9 Star Customer Rating</h3>
+          <p class="why-desc">Trusted by 249+ customers for top-tier service. Our high reviews reflect our dedication to making every trip pleasant.</p>
+        </div>
+        <!-- Card 2 -->
+        <div class="why-card reveal fade-up delay-100">
+          <div class="why-icon"><i data-lucide="shield-check"></i></div>
+          <h3 class="why-title">Professional Drivers</h3>
+          <p class="why-desc">Experienced, polite, background-verified, and well-trained drivers who prioritize safe driving and route efficiency.</p>
+        </div>
+        <!-- Card 3 -->
+        <div class="why-card reveal fade-up delay-200">
+          <div class="why-icon"><i data-lucide="sparkles"></i></div>
+          <h3 class="why-title">Well-Maintained Vehicles</h3>
+          <p class="why-desc">All vehicles undergo regular servicing, deep cleaning, and checkups before departure to avoid mechanical issues.</p>
+        </div>
+        <!-- Card 4 -->
+        <div class="why-card reveal fade-up delay-300">
+          <div class="why-icon"><i data-lucide="phone-call"></i></div>
+          <h3 class="why-title">24/7 Dedicated Support</h3>
+          <p class="why-desc">Our booking desk and customer support lines are open 24/7. We assist you, track trips, and resolve queries on the go.</p>
+        </div>
+        <!-- Card 5 -->
+        <div class="why-card reveal fade-up">
+          <div class="why-icon"><i data-lucide="indian-rupee"></i></div>
+          <h3 class="why-title">Affordable & Clear Pricing</h3>
+          <p class="why-desc">No hidden charges or surprise surcharges. Transparent breakdowns, fair GST charges, and best rates in Bengaluru.</p>
+        </div>
+        <!-- Card 6 -->
+        <div class="why-card reveal fade-up delay-100">
+          <div class="why-icon"><i data-lucide="heart"></i></div>
+          <h3 class="why-title">Safe Family Travel</h3>
+          <p class="why-desc">Secure travel features, child-friendly spaces, and driver training focused on polite and safe conduct for kids and seniors.</p>
+        </div>
+        <!-- Card 7 -->
+        <div class="why-card reveal fade-up delay-200">
+          <div class="why-icon"><i data-lucide="zap"></i></div>
+          <h3 class="why-title">Quick Response Service</h3>
+          <p class="why-desc">Fast booking confirmation, quick vehicle assignments, and rapid responses to last-minute booking queries.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Testimonials Section -->
+  <section id="testimonials" class="testimonials section-padding">
+    <div class="container">
+      <div class="section-title-wrapper text-center reveal fade-up">
+        <span class="section-tag">Reviews</span>
+        <h2 class="section-title">What <span>Our Customers</span> Say</h2>
+        <p class="section-desc">We let our service speak for itself. Here is some feedback from regular travelers and family groups from Bengaluru.</p>
+      </div>
+      
+      <div class="slider-container reveal scale-up">
+        <div class="testimonials-slider">
+          <!-- Slide 1 -->
+          <div class="testimonial-slide">
+            <div class="testimonial-card">
+              <span class="quote-icon">“</span>
+              <div class="stars">
+                <i data-lucide="star" style="fill: var(--brand-secondary);"></i>
+                <i data-lucide="star" style="fill: var(--brand-secondary);"></i>
+                <i data-lucide="star" style="fill: var(--brand-secondary);"></i>
+                <i data-lucide="star" style="fill: var(--brand-secondary);"></i>
+                <i data-lucide="star" style="fill: var(--brand-secondary);"></i>
+              </div>
+              <p class="testimonial-text">"Excellent vehicle condition and comfort! We booked an Innova Crysta for a family trip to Ooty. The driver was extremely professional and familiar with the hairpin curves, the car was pristine, and the booking process was smooth."</p>
+              <div class="client-info">
+                <h4>Rajesh Kumar</h4>
+                <p>Whitefield Resident</p>
+              </div>
+            </div>
+          </div>
+          <!-- Slide 2 -->
+          <div class="testimonial-slide">
+            <div class="testimonial-card">
+              <span class="quote-icon">“</span>
+              <div class="stars">
+                <i data-lucide="star" style="fill: var(--brand-secondary);"></i>
+                <i data-lucide="star" style="fill: var(--brand-secondary);"></i>
+                <i data-lucide="star" style="fill: var(--brand-secondary);"></i>
+                <i data-lucide="star" style="fill: var(--brand-secondary);"></i>
+                <i data-lucide="star" style="fill: var(--brand-secondary);"></i>
+              </div>
+              <p class="testimonial-text">"Quick booking process and great value for money. I use JK Tours regularly for my airport transfers from my office in ITPL, Whitefield. They are always on time, and the drivers are very polite. The billing is fully transparent too."</p>
+              <div class="client-info">
+                <h4>Priya Sharma</h4>
+                <p>IT Specialist</p>
+              </div>
+            </div>
+          </div>
+          <!-- Slide 3 -->
+          <div class="testimonial-slide">
+            <div class="testimonial-card">
+              <span class="quote-icon">“</span>
+              <div class="stars">
+                <i data-lucide="star" style="fill: var(--brand-secondary);"></i>
+                <i data-lucide="star" style="fill: var(--brand-secondary);"></i>
+                <i data-lucide="star" style="fill: var(--brand-secondary);"></i>
+                <i data-lucide="star" style="fill: var(--brand-secondary);"></i>
+                <i data-lucide="star" style="fill: var(--brand-secondary);"></i>
+              </div>
+              <p class="testimonial-text">"Memorable family trip experience. We hired a Tempo Traveller for our group trip to Coorg. Very spacious, comfortable, and the driver knew the scenic routes and local restaurants perfectly. Made our vacation stress-free!"</p>
+              <div class="client-info">
+                <h4>Amit Patel</h4>
+                <p>Business Owner</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Controls -->
+        <div class="slider-controls">
+          <div class="slide-arrow" id="prevSlide"><i data-lucide="chevron-left"></i></div>
+          <div class="slider-dots"></div>
+          <div class="slide-arrow" id="nextSlide"><i data-lucide="chevron-right"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="gallery section-padding">
+    <div class="container">
+      <div class="section-title-wrapper text-center reveal fade-up">
+        <span class="section-tag">Scenic Travel</span>
+        <h2 class="section-title">Explore <span>Our Tour Gallery</span></h2>
+        <p class="section-desc">Take a look at the beautiful destinations we frequently travel to, some vehicles from our fleet, and glimpses from our happy client journeys.</p>
+      </div>
+      
+      <div class="gallery-grid">
+        <!-- Gallery 1 -->
+        <div class="gallery-item reveal scale-up">
+          <img src="images/gallery-mysore.png" alt="Mysore Palace Golden Illumination">
+          <div class="gallery-overlay">
+            <i data-lucide="zoom-in"></i>
+            <h3>Mysore Palace</h3>
+            <p>Karnataka Heritage</p>
+          </div>
+        </div>
+        <!-- Gallery 2 -->
+        <div class="gallery-item reveal scale-up delay-100">
+          <img src="images/gallery-coorg.png" alt="Coorg tea gardens landscape">
+          <div class="gallery-overlay">
+            <i data-lucide="zoom-in"></i>
+            <h3>Tea Estates</h3>
+            <p>Coorg Valleys</p>
+          </div>
+        </div>
+        <!-- Gallery 3 -->
+        <div class="gallery-item reveal scale-up delay-200">
+          <img src="images/gallery-ooty.png" alt="Scenic Ooty hills and row boating">
+          <div class="gallery-overlay">
+            <i data-lucide="zoom-in"></i>
+            <h3>Ooty Hills</h3>
+            <p>Tamil Nadu Tourism</p>
+          </div>
+        </div>
+        <!-- Gallery 4 -->
+        <div class="gallery-item reveal scale-up delay-300">
+          <img src="images/gallery-hampi.png" alt="Ancient Vitthala Temple Hampi Chariot">
+          <div class="gallery-overlay">
+            <i data-lucide="zoom-in"></i>
+            <h3>Stone Chariot</h3>
+            <p>Hampi Ruins</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call-To-Action (CTA) Section -->
+  <section class="cta-section section-padding">
+    <div class="cta-gradient-bg"></div>
+    <div class="container text-center">
+      <div class="cta-content">
+        <h2 class="cta-title reveal fade-up">Ready to Explore South India in Premium Comfort?</h2>
+        <p class="cta-subtitle reveal fade-up delay-100">Get instant, clear quotes for outstations, airport transfers, and customized tour packages. Your safe ride is just a click away.</p>
+        <div class="cta-btns reveal fade-up delay-200">
+          <a href="#contact" class="btn btn-primary btn-cta-book"><i data-lucide="calendar-days"></i> Book Ride Now</a>
+          <a href="https://wa.me/919964055064?text=Hi%20JK%20Tours,%20I%20want%20to%20inquire%20about%20booking%20a%20cab/tour." target="_blank" class="btn btn-whatsapp-chat-large"><i data-lucide="message-square"></i> Chat on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Us & Form Section -->
+  <section id="contact" class="contact section-padding">
+    <div class="container">
+      <div class="section-title-wrapper text-center reveal fade-up">
+        <span class="section-tag">Get In Touch</span>
+        <h2 class="section-title">Book Your <span>Next Journey</span></h2>
+        <p class="section-desc">Safe travel, comfortable vehicles, professional drivers. Send us your travel details below, and we will get back to you with rates and a confirmation.</p>
+      </div>
+      
+      <div class="contact-grid">
+        <!-- Contact Information -->
+        <div class="contact-info-wrapper reveal fade-right">
+          <div class="contact-card">
+            <!-- Address -->
+            <div class="contact-detail-item">
+              <div class="contact-detail-icon"><i data-lucide="map-pin"></i></div>
+              <div class="contact-detail-text">
+                <h4>Our Location</h4>
+                <p>JK Tours And Travels,<br>Whitefield Main Road, Opp. 3rd Cross Road,<br>Whitefield, Bengaluru, Karnataka 560066</p>
+              </div>
+            </div>
+            
+            <!-- Phone -->
+            <div class="contact-detail-item">
+              <div class="contact-detail-icon"><i data-lucide="phone"></i></div>
+              <div class="contact-detail-text">
+                <h4>Call Booking Desk</h4>
+                <p><a href="tel:+919964055064">+91 99640 55064</a></p>
+                <p style="font-size: 0.8rem; color: var(--text-light)">Open 24/7 for urgent bookings</p>
+              </div>
+            </div>
+            
+            <!-- Email -->
+            <div class="contact-detail-item">
+              <div class="contact-detail-icon"><i data-lucide="mail"></i></div>
+              <div class="contact-detail-text">
+                <h4>Email Support</h4>
+                <p><a href="mailto:info@jktoursandtravels.in">info@jktoursandtravels.in</a></p>
+              </div>
+            </div>
+            
+            <!-- Hours -->
+            <div class="contact-detail-item">
+              <div class="contact-detail-icon"><i data-lucide="clock"></i></div>
+              <div class="contact-detail-text">
+                <h4>Working Hours</h4>
+                <p>Office: 09:00 AM - 09:00 PM<br>Cab Bookings & Support: 24 Hours Open</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- WhatsApp Quick Chat Promo -->
+          <div class="contact-whatsapp-promo">
+            <div class="whatsapp-promo-icon"><i data-lucide="message-circle"></i></div>
+            <div class="whatsapp-promo-text">
+              <h4>Chat on WhatsApp</h4>
+              <p>Instant estimates, route discussions, and fast booking via WhatsApp chat.</p>
+              <a href="https://wa.me/919964055064?text=Hi%20JK%20Tours,%20I%20want%20to%20inquire%20about%20booking%20a%20cab/tour." target="_blank" class="btn btn-whatsapp-chat">
+                <i data-lucide="message-square"></i> Chat Now
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Contact & Booking Form -->
+        <div class="contact-form-wrapper reveal fade-left">
+          <h3 class="contact-form-title">Online Booking Inquiry</h3>
+          <p class="contact-form-subtitle">Fill out this simple form, and our coordinator will contact you with a customized fare quote.</p>
+          
+          <form id="bookingForm">
+            <div class="form-grid">
+              <div class="form-group floating-group">
+                <input type="text" id="contactName" placeholder=" " required>
+                <label for="contactName">Full Name</label>
+              </div>
+              <div class="form-group floating-group">
+                <input type="tel" id="contactPhone" placeholder=" " pattern="[0-9]{10}" required>
+                <label for="contactPhone">Phone Number</label>
+              </div>
+              <div class="form-group floating-group">
+                <input type="text" id="contactPickup" placeholder=" " required>
+                <label for="contactPickup">Pickup Location</label>
+              </div>
+              <div class="form-group floating-group">
+                <input type="text" id="contactDestination" placeholder=" " required>
+                <label for="contactDestination">Destination</label>
+              </div>
+              <div class="form-group">
+                <label for="contactDate" class="static-label">Travel Date</label>
+                <input type="date" id="contactDate" required>
+              </div>
+              <div class="form-group">
+                <label for="contactService" class="static-label">Service Type</label>
+                <select id="contactService" required>
+                  <option value="Local Cab Services">Local Cab Services</option>
+                  <option value="Airport Transfers">Airport Transfers</option>
+                  <option value="Outstation Trips">Outstation Trips</option>
+                  <option value="Family Tours">Family Tours</option>
+                  <option value="Corporate Travel">Corporate Travel</option>
+                  <option value="Group Tours">Group Tours</option>
+                  <option value="Weekend Getaways">Weekend Getaways</option>
+                  <option value="Customized Travel Packages">Customized Travel Packages</option>
+                  <option value="Other / Custom">Other / Custom Package</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="contactVehicle" class="static-label">Vehicle Type</label>
+                <select id="contactVehicle" required>
+                  <option value="Sedan">Sedan (Maruti Dzire/Etios)</option>
+                  <option value="SUV">SUV (Maruti Ertiga/Marazzo)</option>
+                  <option value="Innova">Toyota Innova Crysta</option>
+                  <option value="Tempo Traveller">Tempo Traveller (12-16 Seater)</option>
+                  <option value="Mini Bus">Deluxe Mini Bus (21-25 Seater)</option>
+                  <option value="Unsure">Decide on call / Other</option>
+                </select>
+              </div>
+              <div class="form-group form-group-full">
+                <label for="contactMessage" class="static-label">Special Instructions / Message</label>
+                <textarea id="contactMessage" placeholder="Mention number of passengers, travel days, multi-city stops, or any specific driver requirements..."></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-form-submit">
+              <i data-lucide="check-circle"></i> Submit Booking Inquiry
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Google Maps Embed Section -->
+  <iframe class="map-section" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.9749502919934!2d77.747067!3d12.973419999999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae11f32a76f2df%3A0xe5a363dbb2db164e!2sWhitefield%20Main%20Rd%2C%20Whitefield%2C%20Bengaluru%2C%20Karnataka%20560066!5e0!3m2!1sen!2sin!4v1716912345678!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Col 1 -->
+        <div>
+          <img src="images/logo.png" alt="JK Tours Logo" class="footer-logo">
+          <p class="footer-about-text">Your trusted travel partner for safe, comfortable, and highly affordable cab services and holiday tours in Bengaluru and across South India.</p>
+          <div class="social-icons">
+            <a href="#" class="social-icon"><i data-lucide="facebook"></i></a>
+            <a href="#" class="social-icon"><i data-lucide="instagram"></i></a>
+            <a href="#" class="social-icon"><i data-lucide="twitter"></i></a>
+            <a href="#" class="social-icon"><i data-lucide="youtube"></i></a>
+          </div>
+        </div>
+        
+        <!-- Col 2 -->
+        <div>
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Our Services</a></li>
+            <li><a href="#fleet">Our Fleet</a></li>
+            <li><a href="#why-choose">Why Choose Us</a></li>
+            <li><a href="#contact">Contact & Booking</a></li>
+          </ul>
+        </div>
+        
+        <!-- Col 3 -->
+        <div>
+          <h4 class="footer-title">Our Services</h4>
+          <ul class="footer-links">
+            <li><a href="#services">Local Cab Services</a></li>
+            <li><a href="#services">Airport Cabs</a></li>
+            <li><a href="#services">Outstation Trips</a></li>
+            <li><a href="#services">Family Holidays</a></li>
+            <li><a href="#services">Corporate Rentals</a></li>
+            <li><a href="#services">Group Travellers</a></li>
+          </ul>
+        </div>
+        
+        <!-- Col 4 -->
+        <div>
+          <h4 class="footer-title">Contact Information</h4>
+          <ul class="footer-contact">
+            <li>
+              <i data-lucide="map-pin"></i>
+              <span>Whitefield Main Road, Opp. 3rd Cross Road, Whitefield, Bengaluru, KA 560066</span>
+            </li>
+            <li>
+              <i data-lucide="phone"></i>
+              <span><a href="tel:+919964055064">+91 99640 55064</a></span>
+            </li>
+            <li>
+              <i data-lucide="mail"></i>
+              <span><a href="mailto:info@jktoursandtravels.in">info@jktoursandtravels.in</a></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 JK Tours And Travels. All Rights Reserved. Designed for premium travel experience.</p>
+        <p>Whitefield's Trusted Cab & Outstation Service</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Gallery Modal -->
+  <div id="lightbox" class="lightbox">
+    <div class="lightbox-content">
+      <span id="lightboxClose" class="lightbox-close">&times;</span>
+      <img id="lightboxImg" class="lightbox-img" src="" alt="">
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Badge -->
+  <a href="https://wa.me/919964055064?text=Hi%20JK%20Tours,%20I%20want%20to%20inquire%20about%20booking%20a%20cab/tour." target="_blank" class="floating-whatsapp">
+    <i data-lucide="phone"></i>
+  </a>
+
+  <!-- Dynamic Success Toast Notifications -->
+  <div id="toastMsg" class="toast-msg">
+    <i data-lucide="check-circle-2"></i>
+    <span>Booking Inquiry Submitted Successfully!</span>
+  </div>
+
+
+  
+  <!-- Main scripts -->
+  <script src="js/main.js"></script>
+</body>
+</html>

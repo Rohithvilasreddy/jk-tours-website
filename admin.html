@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | JK Tours And Travels Live Booking System</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Socket.io client script served by the Express server -->
+  <script src="/socket.io/socket.io.js"></script>
+
+  <!-- Admin Custom Styling -->
+  <style>
+    :root {
+      --bg-dark: #091214;
+      --bg-card: #0f1c1f;
+      --bg-input: #15272b;
+      --border-color: rgba(43, 92, 101, 0.2);
+      
+      --brand-primary: #2b5c65;
+      --brand-secondary: #dca63d;
+      --accent-orange: #ff6f00;
+      
+      --text-main: #b1c3c7;
+      --text-heading: #ffffff;
+      --white: #ffffff;
+      
+      --status-pending: #f59e0b;
+      --status-confirmed: #10b981;
+      --status-completed: #3b82f6;
+      --status-cancelled: #ef4444;
+      
+      --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.5);
+      --radius: 12px;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 30px 0;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Outfit', sans-serif;
+      color: var(--text-heading);
+    }
+
+    .container {
+      width: 95%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Dashboard Header */
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 30px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .brand-logo-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .admin-logo {
+      height: 48px;
+      width: auto;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5));
+    }
+
+    .brand-title h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+
+    .brand-title p {
+      font-size: 0.85rem;
+      color: var(--brand-secondary);
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .connection-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      color: var(--status-cancelled);
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .connection-status.connected {
+      background-color: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.2);
+      color: var(--status-confirmed);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: currentColor;
+      border-radius: 50%;
+      position: relative;
+    }
+
+    .connection-status.connected .status-dot::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: currentColor;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(3); opacity: 0; }
+    }
+
+    .sound-toggle-btn {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .sound-toggle-btn:hover {
+      background-color: var(--bg-input);
+      color: var(--white);
+    }
+
+    .sound-toggle-btn.muted i {
+      color: var(--status-cancelled);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background-color: var(--accent-orange);
+    }
+
+    .stat-card.confirmed::before { background-color: var(--status-confirmed); }
+    .stat-card.pending::before { background-color: var(--status-pending); }
+    .stat-card.completed::before { background-color: var(--status-completed); }
+    .stat-card.cancelled::before { background-color: var(--status-cancelled); }
+
+    .stat-info h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--text-heading);
+      line-height: 1;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .stat-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      background-color: rgba(255,255,255,0.03);
+      color: var(--text-main);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .stat-card.confirmed .stat-icon { color: var(--status-confirmed); background-color: rgba(16, 185, 129, 0.05); }
+    .stat-card.pending .stat-icon { color: var(--status-pending); background-color: rgba(245, 158, 11, 0.05); }
+    .stat-card.completed .stat-icon { color: var(--status-completed); background-color: rgba(59, 130, 246, 0.05); }
+    .stat-card.cancelled .stat-icon { color: var(--status-cancelled); background-color: rgba(239, 68, 68, 0.05); }
+
+    /* Dashboard Toolbar */
+    .dashboard-toolbar {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .search-box {
+      position: relative;
+      flex-grow: 1;
+      max-width: 400px;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-main);
+      font-size: 1.1rem;
+    }
+
+    .search-box input {
+      width: 100%;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-color);
+      padding: 12px 16px 12px 42px;
+      border-radius: 8px;
+      color: var(--text-heading);
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .search-box input:focus {
+      border-color: var(--brand-secondary);
+      outline: none;
+    }
+
+    .filters-wrapper {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .filter-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .filter-group select,
+    .filter-group input {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-heading);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .filter-group select:focus,
+    .filter-group input:focus {
+      outline: none;
+      border-color: var(--brand-secondary);
+    }
+
+    /* Live Feed Container */
+    .feed-container {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .feed-header {
+      padding: 24px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .feed-header h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .feed-header h2 i {
+      color: var(--brand-secondary);
+    }
+
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--status-confirmed);
+      background-color: rgba(16, 185, 129, 0.1);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    /* Bookings Table */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      background-color: rgba(0, 0, 0, 0.2);
+      padding: 16px 24px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--white);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    td {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.9rem;
+      vertical-align: middle;
+      color: var(--text-main);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr {
+      transition: var(--transition);
+    }
+
+    tr.new-row {
+      background-color: rgba(220, 166, 61, 0.05);
+      animation: highlightRow 3s ease;
+    }
+
+    @keyframes highlightRow {
+      0% { background-color: rgba(220, 166, 61, 0.2); }
+      100% { background-color: transparent; }
+    }
+
+    /* Customer Info Cell */
+    .cust-info h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+      color: var(--white);
+    }
+
+    .cust-info p {
+      font-size: 0.8rem;
+      color: var(--text-main);
+    }
+
+    /* Route Info Cell */
+    .route-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .route-loc {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+    }
+
+    .route-loc i {
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .route-loc.pickup i { color: var(--status-confirmed); }
+    .route-loc.dest i { color: var(--status-cancelled); }
+
+    /* Date and Fleet badges */
+    .date-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .fleet-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      background-color: rgba(43, 92, 101, 0.15);
+      border: 1px solid rgba(43, 92, 101, 0.3);
+      color: var(--text-heading);
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Status Badges */
+    .status-pill {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      text-align: center;
+      border: 1px solid transparent;
+    }
+
+    .status-pill.status-pending {
+      background-color: rgba(245, 158, 11, 0.1);
+      border-color: rgba(245, 158, 11, 0.2);
+      color: var(--status-pending);
+    }
+
+    .status-pill.status-confirmed {
+      background-color: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.2);
+      color: var(--status-confirmed);
+    }
+
+    .status-pill.status-completed {
+      background-color: rgba(59, 130, 246, 0.1);
+      border-color: rgba(59, 130, 246, 0.2);
+      color: var(--status-completed);
+    }
+
+    .status-pill.status-cancelled {
+      background-color: rgba(239, 68, 68, 0.1);
+      border-color: rgba(239, 68, 68, 0.2);
+      color: var(--status-cancelled);
+    }
+
+    /* Inline Select dropdown */
+    .inline-select {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-heading);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .inline-select:focus {
+      outline: none;
+      border-color: var(--brand-secondary);
+    }
+
+    /* Action Buttons */
+    .actions-cell {
+      display: flex;
+      gap: 10px;
+    }
+
+    .action-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid transparent;
+      color: var(--text-heading);
+    }
+
+    .btn-call-cust {
+      background-color: rgba(43, 92, 101, 0.15);
+      border-color: rgba(43, 92, 101, 0.25);
+      color: var(--text-main);
+    }
+
+    .btn-call-cust:hover {
+      background-color: var(--brand-primary);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .btn-wa-cust {
+      background-color: rgba(37, 211, 102, 0.1);
+      border-color: rgba(37, 211, 102, 0.2);
+      color: #25d366;
+    }
+
+    .btn-wa-cust:hover {
+      background-color: #25d366;
+      color: var(--white);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(37, 211, 102, 0.2);
+    }
+
+    /* Empty state */
+    .empty-state {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .empty-state i {
+      font-size: 3rem;
+      color: var(--border-color);
+      margin-bottom: 16px;
+    }
+
+    .empty-state p {
+      font-size: 1.05rem;
+      color: var(--text-main);
+    }
+
+    /* Toast Notification CSS */
+    .admin-toast {
+      position: fixed;
+      top: 30px;
+      right: 30px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--brand-secondary);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      z-index: 2200;
+      max-width: 400px;
+      transform: translateX(120%);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .admin-toast.active {
+      transform: translateX(0);
+    }
+
+    .toast-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: rgba(220, 166, 61, 0.1);
+      color: var(--brand-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .toast-content h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .toast-content p {
+      font-size: 0.85rem;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .toast-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      color: var(--text-main);
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .toast-close:hover {
+      color: var(--white);
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 15px 0;
+      }
+      .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .dashboard-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .search-box {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- Header -->
+    <header class="dashboard-header">
+      <div class="brand-logo-wrapper">
+        <img src="images/logo.png" alt="JK Tours Logo" class="admin-logo">
+        <div class="brand-title">
+          <h1>Live Bookings</h1>
+          <p>JK Tours And Travels Admin Panel</p>
+        </div>
+      </div>
+      
+      <div class="header-actions">
+        <button id="soundToggle" class="sound-toggle-btn">
+          <i data-lucide="volume-2"></i> <span>Sound: ON</span>
+        </button>
+        
+        <div id="connectionStatus" class="connection-status">
+          <span class="status-dot"></span>
+          <span class="status-text">Connecting...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Stats Cards -->
+    <section class="stats-grid">
+      <!-- Total -->
+      <div class="stat-card">
+        <div class="stat-info">
+          <h3>Total Inquiries</h3>
+          <div class="stat-value" id="statTotal">0</div>
+        </div>
+        <div class="stat-icon"><i data-lucide="layers"></i></div>
+      </div>
+      
+      <!-- Pending -->
+      <div class="stat-card pending">
+        <div class="stat-info">
+          <h3>Pending Requests</h3>
+          <div class="stat-value" id="statPending">0</div>
+        </div>
+        <div class="stat-icon"><i data-lucide="clock"></i></div>
+      </div>
+      
+      <!-- Confirmed -->
+      <div class="stat-card confirmed">
+        <div class="stat-info">
+          <h3>Confirmed Cabs</h3>
+          <div class="stat-value" id="statConfirmed">0</div>
+        </div>
+        <div class="stat-icon"><i data-lucide="check-circle-2"></i></div>
+      </div>
+      
+      <!-- Completed -->
+      <div class="stat-card completed">
+        <div class="stat-info">
+          <h3>Trips Completed</h3>
+          <div class="stat-value" id="statCompleted">0</div>
+        </div>
+        <div class="stat-icon"><i data-lucide="smile"></i></div>
+      </div>
+    </section>
+
+    <!-- Toolbar Filters -->
+    <section class="dashboard-toolbar">
+      <div class="search-box">
+        <i data-lucide="search"></i>
+        <input type="text" id="searchInput" placeholder="Search customer name, phone, or route...">
+      </div>
+      
+      <div class="filters-wrapper">
+        <div class="filter-group">
+          <label for="statusFilter">Status:</label>
+          <select id="statusFilter">
+            <option value="All">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+        
+        <div class="filter-group">
+          <label for="dateFilter">Date:</label>
+          <input type="date" id="dateFilter">
+        </div>
+        
+        <div class="filter-group">
+          <button id="clearFilters" class="sound-toggle-btn" style="height: 42px;">
+            Reset Filters
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Bookings List -->
+    <section class="feed-container">
+      <div class="feed-header">
+        <h2><i data-lucide="activity"></i> Active Booking Feed</h2>
+        <div class="live-indicator">
+          <span class="status-dot" style="background-color: var(--status-confirmed); width:6px; height:6px;"></span> Real-Time Live
+        </div>
+      </div>
+      
+      <div class="table-responsive">
+        <table id="bookingsTable">
+          <thead>
+            <tr>
+              <th>ID & Created</th>
+              <th>Customer details</th>
+              <th>Route (Pickup &rarr; Drop)</th>
+              <th>Date & Vehicle</th>
+              <th>Instructions</th>
+              <th>Status</th>
+              <th>Quick Actions</th>
+            </tr>
+          </thead>
+          <tbody id="bookingsTableBody">
+            <!-- Bookings will be dynamically injected here -->
+            <tr>
+              <td colspan="7" class="text-center" style="padding: 40px;">
+                <div class="empty-state">
+                  <i data-lucide="loader-2" class="animate-spin"></i>
+                  <p>Loading bookings from server...</p>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Real-Time Desktop Alert Toast -->
+  <div id="adminToast" class="admin-toast">
+    <span class="toast-close" id="toastClose">&times;</span>
+    <div class="toast-icon">
+      <i data-lucide="bell-ring"></i>
+    </div>
+    <div class="toast-content" id="toastContent">
+      <h4>New Travel Booking!</h4>
+      <p>Rajesh Kumar wants to book Innova Crysta for Mysore.</p>
+    </div>
+  </div>
+
+  <!-- Admin logic script -->
+  <script src="js/admin.js"></script>
+</body>
+</html>
